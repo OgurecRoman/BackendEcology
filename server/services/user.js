@@ -1,6 +1,5 @@
 // services/user.js
 import prisma from "../lib/prisma.js";
-import { updateUserActivity, shouldResetRating } from '../utils/periodUtils.js';
 
 export async function getUser(id, name) {
     try {
@@ -19,25 +18,9 @@ export async function getUser(id, name) {
             });
         }
 
-        if (!user && name) {
-            user = await prisma.user.findFirst({
-                where: {
-                    username: {
-                        contains: name,
-                        mode: 'insensitive'
-                    }
-                },
-                include: {
-                    events: true,
-                    followers: true,
-                    following: true
-                }
-            });
-        }
-
-        if (!user && id) {
+        if (!user) {
             console.log(`🆕 Пользователь с id=${id} не найден, создаем нового`);
-            user = await postUser(id, name);
+            user = await createUser(id, name);
         }
 
         return user;
@@ -51,7 +34,7 @@ export async function createUser(id, username) {
     const user = await prisma.user.create({
         data: {
             id: id,
-            username: name,
+            username: username,
             rating: 0,
             lastActivity: new Date()
         },
