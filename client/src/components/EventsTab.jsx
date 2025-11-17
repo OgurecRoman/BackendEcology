@@ -16,12 +16,13 @@ const EventsTab = () => {
 
     const BASE_URL = process.env.REACT_APP_URL || 'https://ecology-app-test.vercel.app';
     const EVENTS_PER_PAGE = 5; // Количество событий на "порцию"
-
+    console.log('url');
+    console.log(BASE_URL);
     const data = window.WebApp.initDataUnsafe;
-    // const userId = 79097811;
-    // const name = 'Рома';
     const userId = data?.user?.id || null;
     const name = data?.user?.first_name || null;
+    // const userId = 79097811;
+    // const name = 'Роман';
 
     console.log(error);
 
